@@ -46,6 +46,19 @@ router.post('/', authGuard, authorize('customer'), validateParcel, async (req, r
   }
 });
 
+router.get('/agent', authGuard, authorize('agent'), async (req, res, next) => {
+  try {
+    const parcels = await Parcel.find()
+      .populate('customerId', 'name')
+      .populate('originHubId', 'name city')
+      .sort({ createdAt: -1 })
+      .lean();
+    return res.json({ success: true, data: { parcels } });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 router.get('/my', authGuard, authorize('customer'), async (req, res, next) => {
   try {
     const parcels = await Parcel.find({ customerId: req.user.id })

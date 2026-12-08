@@ -20,6 +20,7 @@ app.get('/api/v1/health', (req, res) => res.json({ success: true, message: 'Swif
 app.use('/api/v1/auth', require('./routes/authRoutes'));
 app.use('/api/v1/hubs', require('./routes/hubRoutes'));
 app.use('/api/v1/parcels', require('./routes/parcelRoutes'));
+app.use('/api/v1/admin', require('./routes/adminRoutes'));
 app.use(notFound);
 app.use(errorHandler);
 

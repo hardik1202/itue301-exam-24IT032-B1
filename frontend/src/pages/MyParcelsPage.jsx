@@ -37,6 +37,9 @@ export default function MyParcelsPage() {
     () => parcels.filter((parcel) => filter === 'all' || parcel.status === filter),
     [parcels, filter]
   );
+  const activeCount = parcels.filter((parcel) => ['booked', 'in-transit', 'out-for-delivery'].includes(parcel.status)).length;
+  const inTransitCount = parcels.filter((parcel) => parcel.status === 'in-transit' || parcel.status === 'out-for-delivery').length;
+  const deliveredCount = parcels.filter((parcel) => parcel.status === 'delivered').length;
 
   async function cancelParcel(trackingId) {
     setError('');
@@ -70,6 +73,11 @@ export default function MyParcelsPage() {
           </select>
         </label>
       </div>
+      <section className="dashboard-stats" aria-label="Your parcel summary">
+        <article className="metric-card"><span>Active shipments</span><strong>{activeCount}</strong><small>Still on their way</small></article>
+        <article className="metric-card"><span>In transit</span><strong>{inTransitCount}</strong><small>Moving through the network</small></article>
+        <article className="metric-card"><span>Delivered</span><strong>{deliveredCount}</strong><small>Successfully completed</small></article>
+      </section>
       {error && <p className="alert alert-error" role="alert">{error}</p>}
       {loading ? <div className="loading-state"><span className="spinner" />Loading your parcels…</div> : (
         visibleParcels.length ? (

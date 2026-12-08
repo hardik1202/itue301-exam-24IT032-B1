@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import getRoleHome from '../roleHome';
+import ThemeToggle from './ThemeToggle';
 
 export default function NavBar() {
   const { customer, role, logout } = useAuth();
@@ -11,6 +12,7 @@ export default function NavBar() {
         <span>swift<span className="brand-accent">parcel</span></span>
       </Link>
       <nav aria-label="Main navigation">
+        <ThemeToggle />
         {customer ? (
           <>
             {role === 'customer' && (

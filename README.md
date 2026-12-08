@@ -18,11 +18,13 @@ SwiftParcel is a React/Vite client and Express/Mongoose API for booking, trackin
    npm run install:all
    ```
 
-4. Seed three sample hubs (the script upserts by pincode and does not remove other hubs):
+4. Seed three sample hubs, the demo accounts, and four sample parcels owned by the customer demo:
 
    ```sh
    npm run seed --prefix backend
    ```
+
+   Seeding is repeatable: demo parcels are inserted only if their tracking IDs do not already exist, so agent status updates are preserved on later runs.
 
 5. Start both apps from the root with `npm run dev`. The Vite client runs at `http://localhost:5173`; the API listens on the configured port (5000 by default). Alternatively, start the API with `node server.js` from `backend/` or `npm start --prefix backend`, then run `npm run dev --prefix frontend`.
 6. Use **Create an account** on the sign-in page for a customer; registration always assigns the `customer` role and hashes the password. To promote an account manually, edit its `role` in MongoDB Compass under the `Customer` collection to `agent` or `admin`. The seed script also creates the demo roles below. Demo passwords are for local development only; change or remove these accounts before deploying publicly.
@@ -33,9 +35,10 @@ SwiftParcel is a React/Vite client and Express/Mongoose API for booking, trackin
 | Delivery agent | Delivery agent demo | `agent.demo@swiftparcel.local` | `AgentDemo123!` |
 | Admin | Admin demo | `admin.demo@swiftparcel.local` | `AdminDemo123!` |
 
-Clicking a demo button signs in immediately and opens the corresponding customer parcels, agent, or admin page. The admin demo page is a role-protected placeholder; registration cannot assign the admin role.
+Clicking a demo button signs in immediately and opens the corresponding customer parcels, agent, or admin dashboard. Registration cannot assign the admin role.
 
 The backend uses the explicit MongoDB collection names `Customer`, `Hub`, and `Parcel`.
+The customer demo starts with four sample parcels. The agent dashboard can advance those parcels, and the admin dashboard reads live counts and recent parcel records from MongoDB. Use the navigation theme control to switch between light and dark mode; the preference is saved in the browser.
 
 ## API
 
@@ -51,6 +54,8 @@ All application endpoints are under `/api/v1`:
 | GET | `/parcels/my` | Customer |
 | PATCH | `/parcels/:id/cancel` | Owner |
 | PATCH | `/parcels/:id/status` | Agent |
+| GET | `/parcels/agent` | Agent |
+| GET | `/admin/summary` | Admin |
 | GET | `/health` | Public |
 
 Protected endpoints require `Authorization: Bearer <token>`. Auth tokens expire after one hour. Parcel charges are calculated by the API; client-provided charges are ignored.
@@ -79,10 +84,10 @@ The current implementation uses lazy loading for the Agent Panel. Bundle numbers
 
 | Build | Main JS bundle (kB, as reported by Vite) |
 |---|---:|
-| Before lazy loading (static-import control) | 197.13 |
-| After lazy loading (main entry) | 197.79 |
+| Before lazy loading (static-import control) | 204.06 |
+| After lazy loading (main entry) | 201.65 |
 
-The lazy build also emits `AgentPanel` as a separate **0.61 kB** chunk (0.33 kB gzip). Here the main entry is 0.66 kB larger due to the dynamic-import loader; the small placeholder panel's separate chunk is fetched only when the agent route is opened.
+The lazy build also emits `AgentPanel` as a separate **3.87 kB** chunk (1.47 kB gzip), fetched only when the agent route is opened. Compared with the static-import control, the main entry is 2.41 kB smaller.
 
 In Chrome DevTools, throttle the Network tab to **Slow 3G**, load a non-agent page, and capture the Network tab before and after opening `/agent` to show the Agent Panel chunk is requested on navigation.
 
