@@ -95,7 +95,14 @@ After creating a parcel, capture the terminal output showing the request logger'
 
 ### Report screenshots
 
-Include the Vite build output with the separate Agent Panel chunk, the throttled Network tab behavior, the hub timing results, and the asynchronous notification log in `[RollNo]_SetA_Report.pdf`. Add a database validation/duplicate-key response screenshot or representative response. Submit the PDF and the public repository URL plus final commit SHA using the faculty Google Form.
+Task 2's API integration, role redirect, and lazy-loaded route have been implemented; the production build was verified with the bundle sizes above. These measurements and logs are documented text, not screenshots. Capture the following evidence from local runs and include it in `[RollNo]_SetA_Report.pdf`:
+
+- Vite build output showing the separate Agent Panel chunk.
+- Chrome DevTools Network tab under Slow 3G, before and after opening `/agent`, showing the chunk loads on navigation.
+- Hub cache timing results and the asynchronous notification log.
+- A database validation/duplicate-key response screenshot or representative response.
+
+Submit the PDF and the public repository URL plus final commit SHA using the faculty Google Form.
 
 ## Scaling analysis
 
