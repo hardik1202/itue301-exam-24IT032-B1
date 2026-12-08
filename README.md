@@ -55,6 +55,19 @@ All application endpoints are under `/api/v1`:
 
 Protected endpoints require `Authorization: Bearer <token>`. Auth tokens expire after one hour. Parcel charges are calculated by the API; client-provided charges are ignored.
 
+### Database error response example
+
+Registering an email that already exists returns HTTP 409:
+
+```json
+{
+  "success": false,
+  "message": "email already exists"
+}
+```
+
+Mongoose validation errors return HTTP 400 with an `errors` array, and invalid ObjectIds return HTTP 400 without exposing raw database errors.
+
 The API reaches **Richardson Maturity Model Level 2**: resources are URI-addressable, and HTTP methods and status codes express operations and outcomes.
 It does not reach Level 3 because responses do not include hypermedia controls or links.
 
