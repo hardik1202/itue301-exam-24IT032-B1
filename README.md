@@ -78,6 +78,8 @@ It does not reach Level 3 because responses do not include hypermedia controls o
 
 ## Measured evidence to capture
 
+For the step-by-step screenshot checklist and PDF assembly guidance, see [SCREENSHOT_GUIDE.md](./SCREENSHOT_GUIDE.md).
+
 The current implementation uses lazy loading for the Agent Panel. Bundle numbers below are local Vite build output (Vite 6.4.6); gzip sizes are shown for context. Rebuild on your machine and replace these values if your build differs. The static-import control was built temporarily, then restored to the lazy-loaded implementation.
 
 ### Main JavaScript bundle
