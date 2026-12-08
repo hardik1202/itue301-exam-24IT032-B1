@@ -8,8 +8,7 @@ function errorHandler(error, req, res, next) {
   }
 
   if (error.name === 'ValidationError') {
-    const messages = Object.values(error.errors).map((item) => item.message);
-    return res.status(400).json({ success: false, message: 'Validation failed', errors: messages });
+    return res.status(400).json({ success: false, message: 'Validation failed' });
   }
 
   if (error.code === 11000) {

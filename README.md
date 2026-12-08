@@ -55,7 +55,8 @@ All application endpoints are under `/api/v1`:
 
 Protected endpoints require `Authorization: Bearer <token>`. Auth tokens expire after one hour. Parcel charges are calculated by the API; client-provided charges are ignored.
 
-The API reaches **Richardson Maturity Model Level 2**: it exposes URI-addressable resources and uses HTTP methods and status codes to express operations and outcomes. Responses are JSON, but the API does not provide hypermedia controls/links required for Level 3.
+The API reaches **Richardson Maturity Model Level 2**: resources are URI-addressable, and HTTP methods and status codes express operations and outcomes.
+It does not reach Level 3 because responses do not include hypermedia controls or links.
 
 ## Measured evidence to capture
 
@@ -89,7 +90,7 @@ After creating a parcel, capture the terminal output showing the request logger'
 
 ```text
 [NOTIFY] start 2026-12-08T08:25:07.620Z ... -> Surat
-[POST] /api/v1/parcels [201] [17 ms]
+[POST] [/api/v1/parcels] [201] [17 ms]
 [NOTIFY] done 2026-12-08T08:25:09.631Z ...
 ```
 
